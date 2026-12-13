@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="BlockPlan - Plan your Minecraft builds and manage resources.">
+
+    <title>BlockPlan - Minecraft Building Planner</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⛏</span>
+                <h1>BlockPlan</h1>
+            </div>
+
+            <p class="tagline">Plan your Minecraft builds</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="welcome-section">
+            <h2>Welcome to BlockPlan!</h2>
+            <p>
+                Your personal Minecraft building planner.
+                Organize projects, track resources and plan your next adventure.
+            </p>
+        </section>
+
+        <section class="dashboard">
+
+            <h2 class="section-title">Your Workspace</h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Build Projects</h3>
+                    <p>Create and organize your Minecraft building projects.</p>
+                    <button class="feature-button" data-section="projects">
+                        Open Projects
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Resource Tracker</h3>
+                    <p>Keep track of all materials needed for your builds.</p>
+                    <button class="feature-button" data-section="resources">
+                        Track Resources
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🧮</div>
+                    <h3>Stack Calculator</h3>
+                    <p>Calculate the number of items and stacks you need.</p>
+                    <button class="feature-button" data-section="calculator">
+                        Open Calculator
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">⛏️</div>
+                    <h3>Mining List</h3>
+                    <p>See which resources you still need to collect.</p>
+                    <button class="feature-button" data-section="mining">
+                        Open Mining List
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="projects-section" id="projects">
+
+            <div class="projects-header">
+                <div>
+                    <h2 class="section-title">My Projects</h2>
+                    <p class="section-description">
+                        Manage your Minecraft building projects.
+                    </p>
+                </div>
+
+                <button id="add-project" class="primary-button">
+                    + Create Project
+                </button>
+
+
+                <button id="export-projects" class="primary-button">
+                     Export Projects
+                </button>
+
+
+                <button id="import-projects" class="primary-button">
+    Import Projects
+</button>
+
+<input
+    type="file"
+    id="import-file"
+    accept=".json,application/json"
+    style="display: none;"
+>
+            </div>
+
+            <div id="project-list" class="project-grid">
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            <p>BlockPlan | Minecraft Building Planner</p>
+            <p>Made for Minecraft builders.</p>
+        </footer>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
