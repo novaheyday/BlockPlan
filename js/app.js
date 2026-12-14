@@ -129,40 +129,82 @@ projectActions.append(
 }
 
 // Create a new project
+// Create a new project
 function createProject() {
-    const name = prompt("Enter your project name:");
-
-    if (name === null) {
+    if (document.querySelector(".project-form")) {
         return;
     }
 
-    const trimmedName = name.trim();
+    const form = document.createElement("form");
+    form.className = "project-form";
 
-    if (!trimmedName) {
-        alert("Project name cannot be empty.");
-        return;
-    }
+    const heading = document.createElement("h3");
+    heading.textContent = "Create New Project";
 
-    const description = prompt("Describe your Minecraft build:");
+    const nameLabel = document.createElement("label");
+    nameLabel.textContent = "Project Name";
 
-    if (description === null) {
-        return;
-    }
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.placeholder = "Enter project name";
+    nameInput.required = true;
 
-    const newProject = {
-    id: crypto.randomUUID(),
-    name: trimmedName,
-    description: description.trim(),
-    resources: []
-    };
+    const descriptionLabel = document.createElement("label");
+    descriptionLabel.textContent = "Description";
 
-    projects.push(newProject);
+    const descriptionInput = document.createElement("textarea");
+    descriptionInput.placeholder = "Describe your Minecraft build";
 
-    saveProjects();
-    renderProjects();
+    const saveButton = document.createElement("button");
+    saveButton.type = "submit";
+    saveButton.className = "primary-button";
+    saveButton.textContent = "Create Project";
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.className = "secondary-button";
+    cancelButton.textContent = "Cancel";
+
+    form.append(
+        heading,
+        nameLabel,
+        nameInput,
+        descriptionLabel,
+        descriptionInput,
+        saveButton,
+        cancelButton
+    );
+
+    projectList.prepend(form);
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const description = descriptionInput.value.trim();
+
+        if (!name) {
+            alert("Project name cannot be empty.");
+            return;
+        }
+
+        projects.push({
+            id: crypto.randomUUID(),
+            name: name,
+            description: description,
+            resources: []
+        });
+
+        saveProjects();
+        renderProjects();
+    });
+
+    cancelButton.addEventListener("click", () => {
+        form.remove();
+    });
+
+    nameInput.focus();
 }
-
-// Edit an existing project
 
 // Edit an existing project
 // Edit an existing project
@@ -430,8 +472,8 @@ function renderResources() {
 
         const calculatorItem = document.createElement("p");
 
-        calculatorItem.textContent =
-            `${resource.name}: ${stacks} stacks + ${extraBlocks} blocks`;
+       calculatorItem.textContent =
+    `${resource.name}: ${stacks} ${stacks === 1 ? "stack" : "stacks"} + ${extraBlocks} ${extraBlocks === 1 ? "block" : "blocks"}`;
 
         calculatorList.appendChild(calculatorItem);
     });
